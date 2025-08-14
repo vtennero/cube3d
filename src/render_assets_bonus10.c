@@ -76,7 +76,7 @@ void	check_enemy_at_center(t_game *game)
 	int		i;
 
 	i = 0;
-	if (!game || game->num_enemies <= 0 || !game->enemies)
+	if (!game || game->num_enemies <= 0)
 	{
 		printf("Error: Invalid game state in check_enemy_at_center\n");
 		return ;

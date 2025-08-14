@@ -169,7 +169,7 @@ LIBFT = $(LIBFT_DIR)/libft.a
 # MLX library
 MLX_LIB = $(MLX_DIR)/libmlx_$(shell uname).a
 
-.PHONY: all bonus helldiver clean fclean re
+.PHONY: all bonus helldiver clean fclean re clone_mlx
 
 all: $(LIBFT) $(MLX_LIB) $(NAME)
 
@@ -184,7 +184,15 @@ $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
 $(LIBFT):
 	@$(MAKE) -C $(LIBFT_DIR)
 
-$(MLX_LIB):
+clone_mlx:
+	@if [ ! -d "$(MLX_DIR)" ]; then \
+		echo "Cloning MinilibX..."; \
+		git clone https://github.com/42Paris/minilibx-linux.git $(MLX_DIR); \
+	else \
+		echo "MinilibX already exists in $(MLX_DIR)"; \
+	fi
+
+$(MLX_LIB): clone_mlx
 	@$(MAKE) -C $(MLX_DIR)
 
 $(NAME): $(OBJS) $(LIBFT)

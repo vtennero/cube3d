@@ -18,6 +18,12 @@ if the mouse is too sensitive (for example if you run it on WSL): try these para
 # define MOUSE_PITCH_SPEED 0.0001
 ```
 
+42 optimal settings
+```
+# define MOUSE_ROT_SPEED 0.005
+# define MOUSE_PITCH_SPEED 0.001
+```
+
 ## Build Commands
 
 ### Prerequisites
